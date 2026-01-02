@@ -1,0 +1,18 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.0.1">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>d910cb69-b6cb-4b75-871a-f9943d4a7a09</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ProjectName.CheckerService\ProjectName.CheckerService.csproj" />
+    <ProjectReference Include="..\ProjectName.MakerService\ProjectName.MakerService.csproj" />
+    <ProjectReference Include="..\ProjectName.PlannerService\ProjectName.PlannerService.csproj" />
+    <ProjectReference Include="..\ProjectName.ReflectorService\ProjectName.ReflectorService.csproj" />
+  </ItemGroup>
+
+</Project>

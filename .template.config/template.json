@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Tooensure LLC",
+  "classifications": ["Common", "Console", "Cloud", "Web"],
+  "name": "PMCR-O Full Stack Agent Template",
+  "identity": "Tooensure.PMCRO.Template",
+  "shortName": "pmcro",
+  "tags": {
+    "language": "C#"
+  },
+  "sourceName": "ProjectName",
+  "preferNameDirectory": true,
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": [
+            ".vs/**",
+            ".git/**",
+            "**/bin/**",
+            "**/obj/**",
+            "**/*.user",
+            "**/__pycache__/**",
+            "**/.idea/**"
+          ]
+        }
+      ]
+    }
+  ],
+  "symbols": {
+    "ProjectName": {
+      "type": "parameter",
+      "replaces": "ProjectName",
+      "fileRename": "ProjectName"
+    }
+  }
+}

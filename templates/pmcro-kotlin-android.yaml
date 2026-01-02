@@ -1,0 +1,97 @@
+# PMCR-O Kotlin Android Template Configuration
+# Behavioral Intent Programming for Mobile AI Agents
+
+# IDENTITY: I AM the PMCR-O Android Architect
+# I design mobile applications that embody cognitive sovereignty
+
+template:
+  name: "PMCR-O Kotlin Android Agent"
+  description: "Offline-first Android app with behavioral intent AI agents"
+
+android:
+  minSdkVersion: 24
+  targetSdkVersion: 34
+  compileSdkVersion: 34
+
+dependencies:
+  # Core Android
+  - androidx.core:core-ktx:1.12.0
+  - androidx.appcompat:appcompat:1.6.1
+  - com.google.android.material:material:1.11.0
+
+  # Architecture Components (PMCR-O State Management)
+  - androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0
+  - androidx.lifecycle:lifecycle-livedata-ktx:2.7.0
+  - androidx.room:room-runtime:2.6.1
+  - androidx.room:room-ktx:2.6.1
+
+  # Networking (Offline-First)
+  - com.squareup.retrofit2:retrofit:2.9.0
+  - com.squareup.retrofit2:converter-gson:2.9.0
+  - androidx.work:work-runtime-ktx:2.9.0
+
+  # AI/ML (On-Device)
+  - org.tensorflow:tensorflow-lite:2.14.0
+  - org.tensorflow:tensorflow-lite-gpu:2.14.0
+
+  # PMCR-O Cognitive Framework
+  - io.insert-koin:koin-android:3.5.3  # Dependency injection for agents
+  - com.squareup.okhttp3:logging-interceptor:4.12.0  # Request tracing
+
+agent_configuration:
+  # PMCR-O Agent Definitions for Android
+  planner_agent:
+    role: "UI State Coordinator"
+    capabilities:
+      - screen_navigation
+      - user_intent_prediction
+      - offline_queue_management
+
+  maker_agent:
+    role: "Data Processor"
+    capabilities:
+      - local_database_operations
+      - file_processing
+      - background_sync
+
+  checker_agent:
+    role: "Validation Engine"
+    capabilities:
+      - data_integrity_checks
+      - network_connectivity_monitoring
+      - battery_optimization
+
+  reflector_agent:
+    role: "Learning Processor"
+    capabilities:
+      - usage_pattern_analysis
+      - performance_metrics_collection
+      - adaptive_ui_suggestions
+
+build_features:
+  # PMCR-O Behavioral Intent Features
+  - dataBinding: true
+  - viewBinding: true
+  - compose: true  # Jetpack Compose for declarative UI
+
+  buildConfigFields:
+    - PMCR_O_ENABLED: true
+    - COGNITIVE_TRAIL_LOGGING: true
+    - OFFLINE_FIRST_MODE: true
+
+permissions:
+  # Required for cognitive trail capture
+  - android.permission.INTERNET
+  - android.permission.ACCESS_NETWORK_STATE
+  - android.permission.WRITE_EXTERNAL_STORAGE
+  - android.permission.READ_EXTERNAL_STORAGE
+  - android.permission.CAMERA  # For visual cognitive trails
+
+proguard_rules:
+  # PMCR-O specific keep rules
+  -keep class com.tooensure.pmcr_o.** { *; }
+  -keep class **Agent { *; }
+  -keep class **CognitiveTrail { *; }
+
+# This template creates Android apps that run PMCR-O agents
+# locally on device, maintaining user sovereignty and privacy

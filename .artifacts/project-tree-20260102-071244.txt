@@ -1,0 +1,52 @@
+===========================================
+🌳 PMCR-O PROJECT TREE
+===========================================
+📍 Scanning: T:\ProjectName\scripts\..
+📊 Max Depth: 4
+📁 Directories Only: Yes
+===========================================
+
+📦 ProjectName/
+
+📁 clients/
+  ├── 📁 ProjectName.Extension/
+    ├── 📁 out/
+    ├── 📁 src/
+📁 ProjectName.Recorder/
+📁 scripts/
+📁 src/
+  ├── 📁 ProjectName.AppHost/
+    ├── 📁 Properties/
+  ├── 📁 ProjectName.CheckerService/
+    ├── 📁 Properties/
+    ├── 📁 Protos/
+    ├── 📁 Services/
+  ├── 📁 ProjectName.MakerService/
+    ├── 📁 Properties/
+    ├── 📁 Protos/
+    ├── 📁 Services/
+  ├── 📁 ProjectName.OptimizerService/
+    ├── 📁 Properties/
+    ├── 📁 Protos/
+    ├── 📁 Services/
+  ├── 📁 ProjectName.OrchestrationApi/
+    ├── 📁 Controllers/
+    ├── 📁 Properties/
+  ├── 📁 ProjectName.OrchestratorService/
+    ├── 📁 Properties/
+    ├── 📁 Protos/
+    ├── 📁 Services/
+  ├── 📁 ProjectName.PlannerService/
+    ├── 📁 Properties/
+    ├── 📁 Protos/
+    ├── 📁 Services/
+  ├── 📁 ProjectName.ReflectorService/
+    ├── 📁 Properties/
+    ├── 📁 Protos/
+    ├── 📁 Services/
+  ├── 📁 ProjectName.ServiceDefaults/
+  ├── 📁 ProjectName.Trainer/
+
+===========================================
+✅ Project tree generated successfully!
+===========================================

@@ -1,0 +1,109 @@
+# PMCR-O Workflow Template
+# Behavioral Intent Programming for GitHub Actions
+
+name: PMCR-O Agent Workflow
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+# IDENTITY: I AM the PMCR-O Workflow Orchestrator
+# I coordinate the cognitive loop across CI/CD pipelines
+
+jobs:
+  plan:
+    name: 'Planner: Analyze Changes'
+    runs-on: ubuntu-latest
+    outputs:
+      should_build: ${{ steps.planner.outputs.should_build }}
+      agent_strategy: ${{ steps.planner.outputs.agent_strategy }}
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Planner Agent Execution
+      id: planner
+      run: |
+        # PMCR-O Planner: Analyze what changed and determine strategy
+        CHANGED_FILES=$(git diff --name-only HEAD~1)
+        if echo "$CHANGED_FILES" | grep -q "\.cs$"; then
+          echo "should_build=true" >> $GITHUB_OUTPUT
+          echo "agent_strategy=dotnet-build" >> $GITHUB_OUTPUT
+        elif echo "$CHANGED_FILES" | grep -q "\.py$"; then
+          echo "should_build=true" >> $GITHUB_OUTPUT
+          echo "agent_strategy=python-test" >> $GITHUB_OUTPUT
+        else
+          echo "should_build=false" >> $GITHUB_OUTPUT
+          echo "agent_strategy=no-op" >> $GITHUB_OUTPUT
+        fi
+
+  make:
+    name: 'Maker: Execute Build'
+    needs: plan
+    if: needs.plan.outputs.should_build == 'true'
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Setup .NET
+      if: needs.plan.outputs.agent_strategy == 'dotnet-build'
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '10.0.x'
+
+    - name: Build .NET Solution
+      if: needs.plan.outputs.agent_strategy == 'dotnet-build'
+      run: dotnet build --configuration Release
+
+    - name: Setup Python
+      if: needs.plan.outputs.agent_strategy == 'python-test'
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: Install Python Dependencies
+      if: needs.plan.outputs.agent_strategy == 'python-test'
+      run: |
+        cd ProjectName.Recorder
+        pip install -r requirements.txt
+
+  check:
+    name: 'Checker: Validate Build'
+    needs: make
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Run Tests
+      run: dotnet test --configuration Release --no-build
+
+    - name: Validate Template
+      run: |
+        # PMCR-O Checker: Ensure template can be installed
+        dotnet new install .
+        dotnet new pmcro -n TestProject --dry-run
+
+  reflect:
+    name: 'Reflector: Analyze Results'
+    needs: [plan, make, check]
+    if: always()
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Analyze Workflow Outcomes
+      run: |
+        # PMCR-O Reflector: Learn from this execution
+        echo "Workflow completed with status: ${{ job.status }}"
+        echo "Planner decision: ${{ needs.plan.outputs.agent_strategy }}"
+        echo "Build status: ${{ needs.make.result }}"
+        echo "Test status: ${{ needs.check.result }}"
+
+# This workflow embodies the PMCR-O cognitive loop:
+# Plan what to do, Make the changes, Check they work, Reflect on the process
