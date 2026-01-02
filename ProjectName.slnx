@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="ProjectName.AppHost/ProjectName.AppHost.csproj" />
+  <Project Path="ProjectName.CheckerService/ProjectName.CheckerService.csproj" />
+  <Project Path="ProjectName.MakerService/ProjectName.MakerService.csproj" />
+  <Project Path="ProjectName.PlannerService/ProjectName.PlannerService.csproj" />
+  <Project Path="ProjectName.Recorder/ProjectName.Recorder.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52">
+    <Build Project="false" />
+  </Project>
+  <Project Path="ProjectName.ReflectorService/ProjectName.ReflectorService.csproj" />
+  <Project Path="ProjectName.ServiceDefaults/ProjectName.ServiceDefaults.csproj" />
+</Solution>
